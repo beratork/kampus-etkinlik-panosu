@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampüs Etkinlik & Atölye İstek Panosu</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #18202c;
+      --muted: #556275;
+      --border: #d9e0ea;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --badge-bg: #eef2ff;
+      --badge-text: #1e3a8a;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .form-row-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--accent);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.err {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .count-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .request-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .request-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfdff;
+    }
+
+    .request-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .request-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .category-tag {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .request-desc {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .request-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kampüs Etkinlik &amp; Atölye İstek Panosu</h1>
+      <p>Kampüste düzenlenmesini istediğin atölye, seminer veya kulüp buluşması önerisini paylaş.</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-baslik">
+      <h2 id="form-baslik">Yeni İstek Gönder</h2>
+      <form id="istek-formu" class="form-grid">
+        <div class="form-row-two">
+          <div>
+            <label for="ogrenci-adi">Ad veya Rumuz</label>
+            <input id="ogrenci-adi" name="ogrenci_adi" type="text" maxlength="60" placeholder="Örn: Mert K." required />
+          </div>
+          <div>
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori" required>
+              <option value="Atölye">Atölye</option>
+              <option value="Seminer">Seminer</option>
+              <option value="Kulüp Buluşması">Kulüp Buluşması</option>
+              <option value="Kariyer & Sunum">Kariyer &amp; Sunum</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="etkinlik-basligi">Etkinlik Başlığı</label>
+          <input id="etkinlik-basligi" name="etkinlik_basligi" type="text" maxlength="100" placeholder="Örn: Temel Veri Analizi Atölyesi" required />
+        </div>
+
+        <div>
+          <label for="aciklama">Kısa Açıklama</label>
+          <textarea id="aciklama" name="aciklama" maxlength="400" placeholder="Etkinliğin içeriği ve neden faydalı olacağı hakkında kısa bilgi yaz..." required></textarea>
+        </div>
+
+        <button id="gonder-btn" type="submit">İsteği Gönder</button>
+      </form>
+      <div id="durum-mesaji" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="liste-baslik">
+      <div class="list-header">
+        <h2 id="liste-baslik" style="margin: 0;">Gönderilen İstekler</h2>
+        <span id="istek-sayisi" class="count-badge">0 kayıt</span>
+      </div>
+      <div id="istek-listesi" class="request-list">
+        <p class="empty-state">İstekler yükleniyor...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "SUPABASE_URL_BURAYA";
+    const SUPABASE_KEY = "SUPABASE_PUBLISHABLE_KEY_BURAYA";
+
+    const form = document.getElementById("istek-formu");
+    const gonderBtn = document.getElementById("gonder-btn");
+    const durumMesaji = document.getElementById("durum-mesaji");
+    const istekListesi = document.getElementById("istek-listesi");
+    const istekSayisi = document.getElementById("istek-sayisi");
+
+    let supabaseClient = null;
+
+    function durumGoster(metin, tip) {
+      durumMesaji.textContent = metin;
+      durumMesaji.className = "status show " + tip;
+    }
+
+    function istemciyiHazirla() {
+      if (!window.supabase || !window.supabase.createClient) {
+        durumGoster("Supabase kütüphanesi yüklenemedi.", "err");
+        return null;
+      }
+      if (
+        SUPABASE_URL.startsWith("SUPABASE_") ||
+        SUPABASE_KEY.startsWith("SUPABASE_")
+      ) {
+        durumGoster("Lütfen kodda SUPABASE_URL ve SUPABASE_KEY değerlerini gir.", "err");
+        istekListesi.textContent = "";
+        const p = document.createElement("p");
+        p.className = "empty-state";
+        p.textContent = "Bağlantı bilgileri girilmediği için kayıtlar henüz listelenemiyor.";
+        istekListesi.appendChild(p);
+        return null;
+      }
+      if (!supabaseClient) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+      return supabaseClient;
+    }
+
+    function tarihBicimle(isoTarih) {
+      const d = new Date(isoTarih);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function istekleriCiz(kayitlar) {
+      istekListesi.textContent = "";
+      const adet = Array.isArray(kayitlar) ? kayitlar.length : 0;
+      istekSayisi.textContent = adet + " kayıt";
+
+      if (adet === 0) {
+        const bos = document.createElement("p");
+        bos.className = "empty-state";
+        bos.textContent = "Henüz etkinlik isteği eklenmemiş. İlk isteği sen gönder!";
+        istekListesi.appendChild(bos);
+        return;
+      }
+
+      kayitlar.forEach((kayit) => {
+        const kart = document.createElement("article");
+        kart.className = "request-item";
+
+        const ust = document.createElement("div");
+        ust.className = "request-top";
+
+        const baslik = document.createElement("h3");
+        baslik.className = "request-title";
+        baslik.textContent = kayit.etkinlik_basligi || "";
+
+        const rozet = document.createElement("span");
+        rozet.className = "category-tag";
+        rozet.textContent = kayit.kategori || "";
+
+        ust.appendChild(baslik);
+        ust.appendChild(rozet);
+
+        const aciklama = document.createElement("p");
+        aciklama.className = "request-desc";
+        aciklama.textContent = kayit.aciklama || "";
+
+        const meta = document.createElement("div");
+        meta.className = "request-meta";
+        const tarihMetni = tarihBicimle(kayit.created_at);
+        const kisiMetni = "Gönderen: " + (kayit.ogrenci_adi || "");
+        meta.textContent = tarihMetni ? kisiMetni + " • " + tarihMetni : kisiMetni;
+
+        kart.appendChild(ust);
+        kart.appendChild(aciklama);
+        kart.appendChild(meta);
+        istekListesi.appendChild(kart);
+      });
+    }
+
+    async function istekleriYukle() {
+      const client = istemciyiHazirla();
+      if (!client) return;
+
+      const { data, error } = await client
+        .from("etkinlik_istekleri")
+        .select("id, ogrenci_adi, etkinlik_basligi, kategori, aciklama, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        durumGoster("İstekler yüklenirken hata oluştu: " + error.message, "err");
+        return;
+      }
+
+      istekleriCiz(data);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const client = istemciyiHazirla();
+      if (!client) return;
+
+      const ogrenciAdi = document.getElementById("ogrenci-adi").value.trim();
+      const kategori = document.getElementById("kategori").value.trim();
+      const etkinlikBasligi = document.getElementById("etkinlik-basligi").value.trim();
+      const aciklama = document.getElementById("aciklama").value.trim();
+
+      if (!ogrenciAdi || !kategori || !etkinlikBasligi || !aciklama) {
+        durumGoster("Lütfen tüm alanları doldur.", "err");
+        return;
+      }
+
+      gonderBtn.disabled = true;
+      gonderBtn.textContent = "Gönderiliyor...";
+
+      const { error } = await client
+        .from("etkinlik_istekleri")
+        .insert([
+          {
+            ogrenci_adi: ogrenciAdi,
+            kategori: kategori,
+            etkinlik_basligi: etkinlikBasligi,
+            aciklama: aciklama
+          }
+        ]);
+
+      gonderBtn.disabled = false;
+      gonderBtn.textContent = "İsteği Gönder";
+
+      if (error) {
+        durumGoster("Kayıt eklenemedi: " + error.message, "err");
+        return;
+      }
+
+      form.reset();
+      durumGoster("Etkinlik isteğin panoya eklendi.", "ok");
+      await istekleriYukle();
+    });
+
+    istekleriYukle();
+  </script>
+</body>
+</html>
